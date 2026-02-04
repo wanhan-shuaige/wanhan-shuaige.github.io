@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能体重分析系统</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        window.__TEST_MODE__ = true;   // 测试时 true，发布前改为 false 或删除
+    </script>
+</head>
+<body>
+
+    <div class="container">
+        <header class="header">
+            <h1>智能体重分析系统</h1>
+            <p>连接蓝牙体重秤，获取专业健康建议</p>
+        </header>
+
+        <main class="main-content">
+            <!-- 蓝牙连接区域 -->
+            <section class="bluetooth-section">
+                <h2>蓝牙连接</h2>
+                <button id="connectBtn" class="btn-primary">连接体重秤</button>
+                <div id="connectionStatus" class="status">未连接</div>
+            </section>
+
+            <!-- 用户信息输入区域 -->
+            <section class="user-info-section">
+                <h2>个人信息</h2>
+                <div class="input-group">
+                    <label for="height">身高 (cm):</label>
+                    <input type="number" id="height" min="100" max="250" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label for="age">年龄:</label>
+                    <input type="number" id="age" min="1" max="120">
+                </div>
+                <div class="input-group">
+                    <label for="gender">性别:</label>
+                    <select id="gender">
+                        <option value="male">男性</option>
+                        <option value="female">女性</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- 体重数据显示区域 -->
+            <section class="weight-section">
+                <h2>体重数据</h2>
+                <div id="weightDisplay" class="weight-display">--.- kg</div>
+
+                <div class="weight-actions">
+                    <button id="saveBtn" class="btn-secondary" disabled>保存当前数据</button>
+
+                    <!-- 测试模式：随机体重 -->
+                    <button id="randomWeightBtn"
+                            class="btn-secondary"
+                            style="display:none;">
+                        🎲 随机体重（测试）
+                    </button>
+                </div>
+            </section>
+
+
+            <!-- 健康指标计算区域 -->
+            <section class="metrics-section">
+                <h2>健康指标</h2>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <h3>BMI 指数</h3>
+                        <div id="bmiValue" class="metric-value">--</div>
+                        <div id="bmiCategory" class="metric-category">--</div>
+                    </div>
+                    <div class="metric-card">
+                        <h3>体脂率</h3>
+                        <div id="bodyFatValue" class="metric-value">--%</div>
+                        <div id="bodyFatCategory" class="metric-category">--</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 历史数据和对比区域 -->
+            <section class="history-section">
+                <h2>数据对比</h2>
+                <div id="comparisonResult" class="comparison-result">
+                    <p>暂无历史数据</p>
+                </div>
+                <canvas id="trendChart" width="400" height="200"></canvas>
+            </section>
+
+            <!-- AI建议区域 -->
+            <section class="ai-section">
+                <h2>AI健康建议</h2>
+                <div id="aiAdvice" class="ai-advice">
+                    <p>连接体重秤并输入个人信息后获取个性化建议</p>
+                </div>
+                <button id="getAdviceBtn" class="btn-primary" disabled>获取AI建议</button>
+            </section>
+        </main>
+    </div>
+
+    <script src="bluetooth.js"></script>
+    <script src="calculator.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+
+    <script src="config.js"></script>
+    <script>
+    if (APP_CONFIG.MODE === 'prod') {
+        document.write('<script src="ai-advisor.js"><\/script>');
+    }
+    </script>
+    <section class="ai-panel">
+        <h2>个性化健康建议</h2>
+        <div id="ai-suggestion" class="ai-text"></div>
+    </section>
+
+    <script src="ai-test-inject.js"></script>
+</body>
+</html>
